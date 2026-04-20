@@ -83,7 +83,7 @@ export default function Hero() {
         {/* Main title */}
         <div className="hero-line flex flex-col items-center gap-1">
           <h1
-            className="font-black text-7xl md:text-9xl leading-none tracking-tight neon-text"
+            className="font-black text-5xl sm:text-7xl md:text-9xl leading-none tracking-tight neon-text"
             style={{ fontFamily: 'Cinzel, serif' }}
           >
             $PROFIT

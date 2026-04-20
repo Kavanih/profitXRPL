@@ -138,7 +138,7 @@ export default function FinalCTA() {
         >
           <a
             href="#token"
-            className="relative inline-flex items-center gap-3 px-12 py-5 rounded-full font-black tracking-widest uppercase text-sm cursor-pointer overflow-hidden group"
+            className="relative inline-flex items-center gap-3 px-8 py-4 sm:px-12 sm:py-5 rounded-full font-black tracking-widest uppercase text-sm cursor-pointer overflow-hidden group"
             style={{ fontFamily: 'Orbitron, monospace' }}
           >
             {/* Animated gradient bg */}
@@ -165,10 +165,9 @@ export default function FinalCTA() {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 0.4 } : {}}
           transition={{ delay: 0.8 }}
-          className="text-xs tracking-widest text-white/40 uppercase"
-          style={{ fontFamily: 'Orbitron, monospace', fontSize: '0.6rem' }}
+          style={{ fontFamily: 'Orbitron, monospace', fontSize: '0.6rem', letterSpacing: '0.12em', textTransform: 'uppercase', textAlign: 'center', wordBreak: 'break-all', maxWidth: '22rem', color: 'rgba(255,255,255,0.4)', lineHeight: 1.8 }}
         >
-          XRP Ledger · rJwLNwaBUh9a7ajk9FeeLAuA791wVe3oyg
+          XRP Ledger<br/>rJwLNwaBUh9a7ajk9FeeLAuA791wVe3oyg
         </motion.p>
       </div>
 

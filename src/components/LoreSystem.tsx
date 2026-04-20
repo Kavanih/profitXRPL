@@ -121,29 +121,29 @@ export default function LoreSystem() {
 }
 
 function LoreCard({ card }: { card: (typeof LORE_CARDS)[0] }) {
-  const [hovered, setHovered] = useState(false)
+  const [active, setActive] = useState(false)
 
   return (
     <div
-      className="relative h-64 rounded-2xl cursor-pointer overflow-hidden"
+      className="relative rounded-2xl cursor-pointer overflow-hidden"
       style={{
+        minHeight: '16rem',
         background: 'rgba(255,255,255,0.03)',
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
         border: `1px solid ${card.color}20`,
         transition: 'all 0.4s ease',
-        boxShadow: hovered ? `0 0 40px ${card.color}30, inset 0 0 40px ${card.color}08` : 'none',
-        borderColor: hovered ? `${card.color}50` : `${card.color}20`,
+        boxShadow: active ? `0 0 40px ${card.color}30, inset 0 0 40px ${card.color}08` : 'none',
+        borderColor: active ? `${card.color}50` : `${card.color}20`,
       }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onClick={() => setActive(a => !a)}
     >
       {/* Glow corner */}
       <div
         className="absolute top-0 right-0 w-20 h-20 rounded-full transition-opacity duration-500"
         style={{
           background: `radial-gradient(circle at top right, ${card.color}30, transparent)`,
-          opacity: hovered ? 1 : 0.3,
+          opacity: active ? 1 : 0.3,
         }}
       />
 
@@ -155,7 +155,7 @@ function LoreCard({ card }: { card: (typeof LORE_CARDS)[0] }) {
             className="text-2xl transition-all duration-300"
             style={{
               color: card.color,
-              textShadow: hovered ? `0 0 20px ${card.color}` : `0 0 8px ${card.color}60`,
+              textShadow: active ? `0 0 20px ${card.color}` : `0 0 8px ${card.color}60`,
             }}
           >
             {card.icon}
@@ -164,7 +164,7 @@ function LoreCard({ card }: { card: (typeof LORE_CARDS)[0] }) {
             className="font-black tracking-widest text-sm"
             style={{
               fontFamily: 'Cinzel, serif',
-              color: hovered ? card.color : 'rgba(255,255,255,0.8)',
+              color: active ? card.color : 'rgba(255,255,255,0.8)',
               transition: 'color 0.3s ease',
             }}
           >
@@ -174,7 +174,7 @@ function LoreCard({ card }: { card: (typeof LORE_CARDS)[0] }) {
 
         {/* Text content */}
         <AnimatePresence mode="wait">
-          {!hovered ? (
+          {!active ? (
             <motion.p
               key="preview"
               initial={{ opacity: 0 }}
@@ -206,20 +206,20 @@ function LoreCard({ card }: { card: (typeof LORE_CARDS)[0] }) {
           <div
             className="w-full h-px transition-all duration-500"
             style={{
-              background: hovered
+              background: active
                 ? `linear-gradient(90deg, transparent, ${card.color}, transparent)`
                 : 'rgba(255,255,255,0.05)',
             }}
           />
           <p
-            className="text-xs mt-2 tracking-widest uppercase transition-colors duration-300"
+            className="text-xs mt-2 tracking-widest uppercase transition-colors duration-300 select-none"
             style={{
               fontFamily: 'Orbitron, monospace',
               fontSize: '0.5rem',
-              color: hovered ? `${card.color}99` : 'rgba(255,255,255,0.2)',
+              color: active ? `${card.color}99` : 'rgba(255,255,255,0.2)',
             }}
           >
-            {hovered ? 'Truth Revealed' : 'Hover to reveal'}
+            {active ? 'Truth Revealed' : 'Tap to reveal'}
           </p>
         </div>
       </div>
